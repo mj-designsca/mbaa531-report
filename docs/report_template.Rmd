@@ -1,0 +1,228 @@
+---
+pagetitle: "Experience Pays in the Talent Market"
+output:
+  html_document:
+    theme: null
+    highlight: null
+    mathjax: null
+    css: report.css
+    includes:
+      after_body: report_scroll.html
+knit: (function(input, ...) rmarkdown::render(
+    input, output_file = "index.html"))
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo      = FALSE,
+  message   = FALSE,
+  warning   = FALSE,
+  fig.width  = 6,
+  fig.height = 3.5,
+  dpi        = 150,
+  out.width  = "100%"
+)
+library(dplyr)
+library(ggplot2)
+library(ggridges)
+
+df <- readRDS("../data/test4_dataset.rds")
+```
+
+<div class="report-wrap">
+
+<!-- ── HEADER ──────────────────────────────────── -->
+<!-- Edit the kicker, headline, deck, and byline.  -->
+<!-- Do not change the class names or HTML tags.   -->
+
+<header class="report-header fade-in">
+  <p class="report-kicker">
+    Data Analysis &middot; MBAA 531
+  </p>
+  <h1 class="report-headline">
+    Experience Pays: Tracking the Return on Seniority in the Global Talent Market
+  </h1>
+  <p class="report-deck">
+    While formal education thresholds show heavily overlapping salary structures, a professional's total years of industry experience remain the most reliable driver of scalable earning power.
+  </p>
+  <p class="report-byline">
+    By <strong>Mehrin Joynab</strong> &middot;
+    Dataset: Global Talent Market Survey
+  </p>
+</header>
+
+
+<!-- ── SECTION 1: THE DATA ─────────────────────── -->
+
+::: {.report-section .fade-in}
+
+## The Data
+
+Write two or three paragraphs here introducing your
+dataset. Draw from your Test 2 Section 1 write-up.
+Answer: what does this dataset measure, how many
+observations does it have, and why does it matter?
+Write for a reader who has never seen the data.
+
+This is a Global Talent Market Survey Dataset. This dataset captures a comprehensive snapshot of the modern technology workforce, measuring the compensation structures, core skillsets, and professional backgrounds of **23,876** individual tech professionals across **10** descriptive variables. Each row represents a single worker, detailing metrics such as their specific job role, years of experience, education, geographic location, and operational workplace arrangements (remote, hybrid, or on-site).
+
+Understanding this data matters because it translates abstract labor trends into actionable market intelligence. For organizations, it reveals exactly how the market values incremental experience, specific certifications, and remote flexibility, driving optimized recruitment and retention. For tech professionals, it provides an empirical benchmark to evaluate fair market value, evaluate the financial return on education, and realistically project long-term career income growth. 
+
+
+<!-- ── SECTION 2: THE CENTRAL FINDING ─────────── -->
+
+::: {.report-section .fade-in}
+
+## The Central Finding
+
+Introduce the derived variable you created in
+Test 2 Section 4. Explain what it measures and why
+it matters. Then the pull stat block below presents
+the summary statistic at a glance.
+
+<!-- Edit the number and label text only.          -->
+<!-- Do not change the class names or HTML tags.   -->
+
+<div class="pull-stat fade-in">
+  <span class="stat-number">13,403.25</span>
+  <span class="stat-label">
+    The value indicates that a typical tech professional earns an additional $13,403.25 in annual salary for every incremental year of experience they gain, providing a realistic baseline for predicting career income growth and evaluating fair market compensation.
+  </span>
+</div>
+
+Continue the narrative here. What does this number
+reveal? Name the variable, the unit of measurement,
+and what a high or low value means in context.
+
+The metric `salary_per_year` is measured in **US Dollars per year of experience** ($\text{USD}/\text{year}$). The median value of **13,403.25** reveals that a typical professional in this dataset commands a baseline premium of roughly $13,403.25 in annual salary for each additional year they spend active in the tech market.
+
+In a broader corporate context, a **high value** for this metric indicates a highly competitive talent market where organizations are willing to pay an aggressive premium for seasoned expertise, or it suggests that incremental experience yields massive efficiency returns for the business. Conversely, a **low value** would signal a saturated market where experience is commoditized, meaning that entering professionals quickly hit a rigid salary ceiling regardless of how many years they accumulate on the job.
+
+
+<!-- ── SECTION 3: SCATTER CHART ───────────────── -->
+
+::: {.report-section .fade-in}
+
+## A Closer Look
+
+Write one paragraph before the chart that tells the
+reader what to look for. Set up the expectation
+first, then let the chart confirm or complicate
+it. Draw from your Test 3 Chart 2 interpretation.
+
+To understand how compensation structures operate within the current economic landscape, we must examine the direct relationship between a professional's tenure and their overall earning power. By plotting individual **annual salaries** directly against **total years of industry experience**, we can observe how baseline compensation scales as a career progresses. This layout allows us to visualize the density of standard market rates while simultaneously identifying where high-earning premium packages begin to emerge.
+
+<div class="chart-wrap">
+
+```{r scatter}
+ggplot(df, aes(x = experience_yrs, y = salary_usd)) +
+  geom_point(
+    alpha = 0.35,
+    size  = 1.4,
+    colour = "#c0392b"
+  ) +
+  labs(
+    title = "Salary Distribution by Years of Experience",
+    x     = "Years of Professional Experience",
+    y     = "Annual Salary (USD)",
+    caption = "Source: Global Talent Market Survey"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(
+      colour = "#eeeeee"
+    ),
+    axis.text = element_text(colour = "#555")
+  )
+```
+
+<p class="chart-caption">
+  Chart 1: This scatter plot maps individual workers across the dataset, where the horizontal axis tracks **Years of Professional Experience** in whole numbers and the vertical axis measures **Annual Salary (USD)** using scientific notation (where $1\text{e}+05$ corresponds to $\$100,000$).
+</p>
+</div>
+
+As demonstrated by the steady upward trend in the visualization, compensation scales reliably as an individual builds longevity in their career field. This clear economic return on experience underscores the foundational claim that professional seniority remains one of the strongest predictors of earning power within the global talent market.
+
+
+<!-- ── SECTION 4: RIDGE CHART ─────────────────── -->
+
+::: {.report-section .fade-in}
+
+## Across Groups
+
+Write one paragraph before the chart. Which grouping
+variable did you choose, and what did you expect to
+see? Draw from your Test 4 Section 3 justification.
+
+For this section, I chose education level as the grouping variable, expecting to see a clear, progressive rightward shift in the salary distributions where advanced credentials like a Master's degree or a PhD would peak at significantly higher values than a Bachelor's degree or a Diploma. This expectation was based on the premise that higher levels of formal education typically correlate with specialized technical expertise and senior organizational roles, both of which generally command premium compensation in the market.
+
+<div class="chart-wrap">
+
+```{r ridge}
+ggplot(df, aes(x = salary_usd, y = education, fill = education)) +
+  geom_density_ridges(
+    alpha     = 0.55,
+    colour    = "white",
+    linewidth = 0.4
+  ) +
+  scale_fill_manual(
+    values = rep("#c0392b", 20)
+  ) +
+  labs(
+    title = "Salary Distribution by Education Level",
+    x     = "Annual Salary (USD)",
+    y     = "Education Level",
+    caption = "Source: Global Talent Market Survey"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    legend.position    = "none",
+    panel.grid.minor   = element_blank(),
+    panel.grid.major.y = element_blank(),
+    panel.grid.major.x = element_line(
+      colour = "#eeeeee"
+    ),
+    axis.text = element_text(colour = "#555")
+  )
+```
+
+<p class="chart-caption">
+ Chart 2: This ridge plot illustrates the distribution of compensation across different academic credentials, where the vertical axis groups the data by the categorical variable **Education Level** and the horizontal x-axis tracks the continuous variable **Annual Salary (USD)** using scientific notation.
+</p>
+</div>
+
+The ridge plot reveals that salary distributions across all education levels are heavily overlapping and peak remarkably close together near $\$100,000$ ($1\text{e}+05$), showing that a higher degree does not guarantee a distinctly higher salary bracket. However, subtle differences stand out: the **PhD** group stretches furthest right to capture the highest individual salaries, whereas the **Diploma** cluster is narrower with fewer high-earning outliers. This visualization uncovers the uniform, overlapping shape of compensation across credentials—a structural insight that the scatter chart completely hid beneath its dense, flat vertical strips of data.
+
+
+<!-- ── CONCLUSION ──────────────────────────────── -->
+
+::: {.report-section .fade-in}
+
+## What This Means
+
+The data confirms that career tenure remains the primary economic engine driving compensation within the talent market. Together, our visualizations support the foundational claim that long-term industry experience translates into scalable earning power.
+
+For a decision-maker, the critical takeaway is that compensation structures anchor far more heavily to practical longevity than to formal credentials. While the scatter plot establishes a clear economic return on experience, the ridge plot confirms that average salary bands remain uniform and overlapping across all education levels. Strategic investments should prioritize workforce retention over-indexing on formal academic degrees.
+
+However, this analysis leaves a pivotal question unanswered: what specific variables dictate the high-earning anomalies observed in the data? Neither visualization explains what drives the elite compensation packages breaking away past $\$250,000$, leaving it unclear whether these spikes stem from specialized technical niches, industry sectors, or negotiation dynamics.
+
+
+
+<!-- ── FOOTER ──────────────────────────────────── -->
+
+<footer class="report-footer">
+  <p>
+    Published via GitHub Pages &middot;
+    MBAA 531 Data Analytics &middot;
+    Vancouver Island University
+  </p>
+  <p>
+    Source:
+    <a href="https://github.com/mj-designsca/mbaa531-report">
+      github.com/mj-designsca/mbaa531-report
+    </a>
+  </p>
+</footer>
+
+</div><!-- end .report-wrap -->
